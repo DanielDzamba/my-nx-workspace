@@ -10,7 +10,7 @@
       "cache": true,
       "inputs": ["{projectRoot}/**/openapi.yaml", "{projectRoot}/redocly.yaml"],
       "options": {
-        "command": "redocly lint openapi.yaml notification-service/openapi.yaml",
+        "command": "redocly lint openapi.yaml notification-service/openapi.yaml stats-service/openapi.yaml",
         "cwd": "api-contract"
       }
     }

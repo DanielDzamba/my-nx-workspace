@@ -6,6 +6,7 @@ The REST APIs of the backend services (OpenAPI 3.0), one contract per service:
 | ------------------------------------------------------------------------ | ---------------------- | ---------------- |
 | [`openapi.yaml`](openapi.yaml)                                           | `java-api`             | `todos`, `users` |
 | [`notification-service/openapi.yaml`](notification-service/openapi.yaml) | `notification-service` | `notifications`  |
+| [`stats-service/openapi.yaml`](stats-service/openapi.yaml)               | `stats-service` (.NET) | `stats`          |
 
 Each one is the **single source of truth** for its API (design-first / API-first): backend and
 frontend code is generated from it, never the other way round. A service owns its contract and

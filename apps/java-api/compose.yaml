@@ -1,4 +1,4 @@
-# Local development infrastructure for java-api and notification-service.
+# Local development infrastructure for java-api, notification-service and stats-service.
 #
 # `npx nx serve java-api` starts it automatically (spring-boot-docker-compose), and
 # `npx nx serve notification-service` starts notification-postgres and rabbitmq, so you rarely need
@@ -44,6 +44,27 @@ services:
       - '127.0.0.1:5433:5432'
     volumes:
       - notification-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Database of stats-service (.NET, EF Core): its own container like notification-service.
+  # Port 5435. Start it alone: docker compose up -d --wait stats-postgres
+  stats-postgres:
+    image: postgres:17-alpine
+    labels:
+      org.springframework.boot.ignore: 'true'
+    environment:
+      # Development-only credentials (appsettings.Development.json of stats-service)
+      POSTGRES_DB: stats_service
+      POSTGRES_USER: stats_service
+      POSTGRES_PASSWORD: stats_service
+    ports:
+      - '127.0.0.1:5435:5432'
+    volumes:
+      - stats-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
       interval: 5s
@@ -107,4 +128,5 @@ services:
 volumes:
   postgres-data:
   notification-postgres-data:
+  stats-postgres-data:
   rabbitmq-data:
