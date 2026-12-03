@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
+  "input": "../../api-contract/stats-service/openapi.yaml",
+  "output": "src/app/domains/stats/data/api",
+  "includeTags": ["personal-stats", "admin-stats"],
+  "apiService": false,
+  "module": false,
+  "silent": true
+}

@@ -1,0 +1,34 @@
+<section class="my-stats">
+  <a [routerLink]="urls.home">← Domov</a>
+  <h1>Moje štatistiky</h1>
+
+  @if (store.myStatsError()) {
+  <p class="error" role="alert">Nepodarilo sa načítať štatistiky.</p>
+  } @else if (store.myStatsIsLoading() && !store.myStatsValue()) {
+  <p class="muted">Načítavam…</p>
+  } @else if (store.myStatsValue()) {
+  <dl class="summary">
+    <div>
+      <dt>Dokončených spolu</dt>
+      <dd data-testid="total">{{ store.total() }}</dd>
+    </div>
+    <div>
+      <dt>Séria</dt>
+      <dd data-testid="streak">{{ streakText() }}</dd>
+    </div>
+  </dl>
+
+  <h2>Posledných 7 dní</h2>
+  <ol class="days">
+    @for (day of store.days(); track day.date) {
+    <li>
+      <span class="count">{{ day.count }}</span>
+      <span class="bar" [style.height.%]="barHeight(day.count)"></span>
+      <!-- DatePipe reads a date-only string as that day in local time, so no zone shifts it -->
+      <span class="date">{{ day.date | date: 'd.M.' }}</span>
+    </li>
+    }
+  </ol>
+  <p class="muted">Dni sú kalendárne dni v UTC.</p>
+  }
+</section>

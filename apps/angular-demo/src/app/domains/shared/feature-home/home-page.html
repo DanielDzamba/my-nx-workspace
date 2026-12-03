@@ -9,9 +9,11 @@
   <p>Prihlásený ako <strong>{{ user.name }}</strong></p>
   <div class="actions">
     <a [routerLink]="urls.todos">Otvoriť úlohy</a>
+    <a [routerLink]="urls.myStats">Moje štatistiky</a>
     @if (auth.hasRole(roles.admin)) {
     <a [routerLink]="urls.adminTodos">Úlohy všetkých (admin)</a>
     <a [routerLink]="urls.adminUsers">Používatelia (admin)</a>
+    <a [routerLink]="urls.adminStats">Štatistiky všetkých (admin)</a>
     }
     <button type="button" (click)="auth.logout()">Odhlásiť sa</button>
   </div>

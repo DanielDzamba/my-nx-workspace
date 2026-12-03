@@ -10,6 +10,8 @@ export const ROUTE_PATHS = {
   todoDetail: 'todos/:id',
   adminTodos: 'admin/todos',
   adminUsers: 'admin/users',
+  myStats: 'stats',
+  adminStats: 'admin/stats',
   /** Shown when the API answers that the signed-in user is blocked. */
   accountBlocked: 'account-blocked',
 } as const;
@@ -20,5 +22,7 @@ export const ROUTE_URLS = {
   todoDetail: (id: number) => `/${ROUTE_PATHS.todos}/${id}`,
   adminTodos: `/${ROUTE_PATHS.adminTodos}`,
   adminUsers: `/${ROUTE_PATHS.adminUsers}`,
+  myStats: `/${ROUTE_PATHS.myStats}`,
+  adminStats: `/${ROUTE_PATHS.adminStats}`,
   accountBlocked: `/${ROUTE_PATHS.accountBlocked}`,
 } as const;

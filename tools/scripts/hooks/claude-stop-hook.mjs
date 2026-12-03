@@ -21,6 +21,12 @@ const WATCHED_PATHS = [
   'eslint.config.mjs',
 ];
 
+// VS Code can start the hook in `c:\...`. Vitest then loads each spec under two path spellings
+// and reports "No test suite found" for every file, so run from the upper-case drive letter.
+if (process.platform === 'win32' && /^[a-z]:/.test(process.cwd())) {
+  process.chdir(process.cwd()[0].toUpperCase() + process.cwd().slice(1));
+}
+
 const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
 const counterFile = join(
   tmpdir(),

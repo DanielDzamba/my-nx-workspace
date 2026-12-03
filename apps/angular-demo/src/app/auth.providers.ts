@@ -10,7 +10,11 @@ import { provideAuth0 } from './domains/shared/data';
 export const authProviders: EnvironmentProviders[] = [
   provideAuth0({
     ...environment.auth0,
-    apiUrls: [environment.apiUrl, environment.notificationsApiUrl],
+    apiUrls: [
+      environment.apiUrl,
+      environment.notificationsApiUrl,
+      environment.statsApiUrl,
+    ],
   }),
 ];
 

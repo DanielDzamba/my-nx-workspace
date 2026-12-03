@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Stats API
+  version: 1.0.0
+  description: |
+    REST API of `stats-service` (ASP.NET Core), consumed by `angular-demo`.
+
+    Design-first like the other contracts: the service implements controllers generated from this
+    file. Change the API here first, then implement it. See `api-contract/README.md`.
+
+    Statistics are computed from `TodoCompleted` events of `java-api` (RabbitMQ): the service stores
+    every event it receives and counts them on request, so a completed todo shows up a moment after
+    the request that completed it. Days are calendar days in UTC.
+
+    Every request needs the same Auth0 access token as the todo API (`Authorization: Bearer <JWT>`).
+    Errors with a body are [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457).
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  # Relative: the frontend sets its own root URL. The paths contain `/api`.
+  - url: /
+    description: Same origin as this document
+
+security:
+  - bearerAuth: []
+
+tags:
+  # One tag per controller in stats-service and per page in angular-demo
+  - name: personal-stats
+    description: Statistics of the signed-in user's completed todos.
+  - name: admin-stats
+    description: Statistics of all users (admin only).
+
+paths:
+  /api/stats/me:
+    get:
+      tags: [personal-stats]
+      operationId: getMyStats
+      summary: Completed todos of the signed-in user
+      description: |
+        Counts for the last 7 days (today included, oldest first, days without a completed todo
+        have count 0), the total of all time and the current streak.
+      responses:
+        '200':
+          description: The statistics.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyStats'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/stats/users:
+    get:
+      tags: [admin-stats]
+      operationId: listUserStats
+      summary: Completed todos per user (admin only)
+      description: Every user with at least one completed todo, the most completed first.
+      responses:
+        '200':
+          description: The statistics per user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserStatsList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Auth0 access token for the audience `https://todo-api`.
+
+  responses:
+    Unauthorized:
+      description: Missing, expired or invalid access token.
+    Forbidden:
+      description: The user is not an admin.
+
+  schemas:
+    DailyCount:
+      type: object
+      required: [date, count]
+      properties:
+        date:
+          type: string
+          format: date
+          description: Calendar day in UTC.
+        count:
+          type: integer
+          format: int64
+
+    MyStats:
+      type: object
+      required: [days, total, streak]
+      properties:
+        days:
+          type: array
+          description: The last 7 days, oldest first.
+          items:
+            $ref: '#/components/schemas/DailyCount'
+        total:
+          type: integer
+          format: int64
+          description: All completed todos of all time.
+        streak:
+          type: integer
+          format: int32
+          description: |
+            Consecutive days with at least one completed todo, ending today, or yesterday when
+            nothing has been completed today yet. 0 when neither.
+
+    UserStats:
+      type: object
+      required: [userId, completedCount, lastCompletedAt]
+      properties:
+        userId:
+          type: string
+          description: Auth0 user ID.
+        completedCount:
+          type: integer
+          format: int64
+        lastCompletedAt:
+          type: string
+          format: date-time
+
+    UserStatsList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserStats'

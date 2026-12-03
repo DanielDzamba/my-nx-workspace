@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="NSwag.MSBuild" Version="14.8.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="RabbitMQ.Client" Version="7.3.0" />
+  </ItemGroup>
+
+  <!--
+    Design-first (api-contract/README.md): the abstract controller and the DTOs are generated from
+    the contract before every compile, like openapi-generator-maven-plugin in java-api.
+    Each tag of the contract becomes one abstract controller (personal-stats → PersonalStatsControllerBase),
+    implemented in the feature folder of the same name. A new operation in the contract is an
+    abstract method, so the build fails until it is implemented. Never edit the generated file.
+  -->
+  <PropertyGroup>
+    <ContractFile>$(MSBuildProjectDirectory)/../../api-contract/stats-service/openapi.yaml</ContractFile>
+    <GeneratedApiFile>$(BaseIntermediateOutputPath)generated/StatsApi.g.cs</GeneratedApiFile>
+  </PropertyGroup>
+
+  <Target Name="GenerateApi" BeforeTargets="CoreCompile" Inputs="$(ContractFile)" Outputs="$(GeneratedApiFile)">
+    <Exec Command="$(NSwagExe_Net100) openapi2cscontroller /input:&quot;$(ContractFile)&quot; /output:&quot;$(GeneratedApiFile)&quot; /namespace:StatsService.Api /className:{controller} /operationGenerationMode:MultipleClientsFromFirstTagAndOperationId /controllerStyle:Abstract /controllerBaseClass:Microsoft.AspNetCore.Mvc.ControllerBase /useActionResultType:true /useCancellationToken:true /jsonLibrary:SystemTextJson /generateNullableReferenceTypes:true /dateType:System.DateOnly /dateTimeType:System.DateTimeOffset /arrayType:System.Collections.Generic.List /arrayInstanceType:System.Collections.Generic.List /generateDataAnnotations:false" />
+  </Target>
+
+  <Target Name="IncludeGeneratedApi" BeforeTargets="CoreCompile" AfterTargets="GenerateApi">
+    <ItemGroup>
+      <Compile Include="$(GeneratedApiFile)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

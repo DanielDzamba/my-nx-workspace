@@ -4,6 +4,8 @@
 export const environment = {
   apiUrl: 'https://api.tododan.life',
   notificationsApiUrl: 'https://api.tododan.life',
+  // stats-service is not deployed yet (no route in the Gateway): its pages fail in production
+  statsApiUrl: 'https://api.tododan.life',
   // Auth0 SPA settings; public by design (a SPA has no client secret)
   auth0: {
     domain: 'todo-app-todos.eu.auth0.com',

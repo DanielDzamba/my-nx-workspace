@@ -40,6 +40,20 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: ROUTE_PATHS.myStats,
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./domains/stats/feature-my-stats').then((m) => m.MyStatsPage),
+  },
+  {
+    path: ROUTE_PATHS.adminStats,
+    canActivate: [roleGuard(ROLES.admin)],
+    loadComponent: () =>
+      import('./domains/stats/feature-admin-stats').then(
+        (m) => m.AdminStatsPage
+      ),
+  },
+  {
     path: ROUTE_PATHS.accountBlocked,
     loadComponent: () =>
       import('./domains/shared/feature-account-blocked').then(

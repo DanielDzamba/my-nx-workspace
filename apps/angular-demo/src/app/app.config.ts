@@ -16,6 +16,7 @@ import { blockedUserInterceptor } from './domains/shared/data';
 import {
   API_BASE_URL,
   NOTIFICATIONS_API_BASE_URL,
+  STATS_API_BASE_URL,
 } from './domains/shared/util';
 
 export const appConfig: ApplicationConfig = {
@@ -33,6 +34,7 @@ export const appConfig: ApplicationConfig = {
       provide: NOTIFICATIONS_API_BASE_URL,
       useValue: environment.notificationsApiUrl,
     },
+    { provide: STATS_API_BASE_URL, useValue: environment.statsApiUrl },
     ...authProviders,
   ],
 };

@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AuthClient, AuthUser, ROLES } from '../data';
+import { ROUTE_URLS } from '../util';
 import { HomePage } from './home-page';
 
 describe('HomePage', () => {
@@ -59,7 +60,7 @@ describe('HomePage', () => {
     const element = render();
 
     expect(element.textContent).toContain('Prihlásený ako Jana');
-    expect(links(element)).toEqual(['/todos']);
+    expect(links(element)).toEqual([ROUTE_URLS.todos, ROUTE_URLS.myStats]);
     button(element, 'Odhlásiť sa').click();
     expect(client.logout).toHaveBeenCalledOnce();
   });
@@ -68,6 +69,12 @@ describe('HomePage', () => {
     authenticated.set(true);
     user.set({ name: 'Admin', roles: [ROLES.admin] });
 
-    expect(links(render())).toEqual(['/todos', '/admin/todos', '/admin/users']);
+    expect(links(render())).toEqual([
+      ROUTE_URLS.todos,
+      ROUTE_URLS.myStats,
+      ROUTE_URLS.adminTodos,
+      ROUTE_URLS.adminUsers,
+      ROUTE_URLS.adminStats,
+    ]);
   });
 });
