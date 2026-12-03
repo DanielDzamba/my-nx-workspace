@@ -1,0 +1,36 @@
+<section class="admin-stats">
+  <a [routerLink]="urls.home">← Domov</a>
+  <h1>Štatistiky všetkých</h1>
+
+  @if (store.userStatsError()) {
+  <p class="error" role="alert">Nepodarilo sa načítať štatistiky.</p>
+  } @else if (store.userStatsIsLoading() && !store.userStatsValue()) {
+  <p class="muted">Načítavam…</p>
+  } @else if (store.userStatsValue()) {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Používateľ</th>
+        <th scope="col">Dokončených</th>
+        <th scope="col">Naposledy</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of store.users(); track user.userId) {
+      <tr>
+        <td><code>{{ user.userId }}</code></td>
+        <td>{{ user.completedCount }}</td>
+        <td>{{ user.lastCompletedAt | date: 'd.M.yyyy HH:mm' }}</td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="3" class="muted">Zatiaľ nikto nič nedokončil.</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (store.totalCompleted()) {
+  <p class="muted">Spolu dokončených: {{ store.totalCompleted() }}</p>
+  } }
+</section>

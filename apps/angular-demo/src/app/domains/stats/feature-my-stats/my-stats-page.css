@@ -1,0 +1,60 @@
+.my-stats {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.summary {
+  display: flex;
+  gap: 2rem;
+}
+
+.summary dt {
+  color: #888;
+}
+
+.summary dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.days {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  height: 10rem;
+  padding: 0;
+  list-style: none;
+}
+
+.days li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.bar {
+  width: 100%;
+  min-height: 2px;
+  max-height: 7rem;
+  background: #3f51b5;
+  border-radius: 4px 4px 0 0;
+}
+
+.count,
+.date {
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #b00020;
+}
+
+.muted {
+  color: #888;
+}
